@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified Technology Request Process — University of Idaho (DRAFT)</title>
+<style>
+  :root{
+    --requestor:#1a1a1a; --oit:#6b7280; --board:#f1b300; --steering:#b91c1c;
+    --leadership:#9ca3af; --triage:#0f766e; --data:#1d4ed8; --ai:#7c3aed;
+    --iids:#15803d; --end:#ffffff; --tbd:#d97706;
+    --bg:#f6f5f2; --card:#ffffff; --line:#94a3b8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1f2937; padding:24px 32px 60px;}
+  h1{font-size:22px; letter-spacing:.3px;}
+  .subtitle{color:#6b7280; font-size:13px; margin:4px 0 18px;}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:22px; font-size:12px; align-items:center;}
+  .chip{display:inline-flex; align-items:center; gap:6px;}
+  .swatch{width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.2);}
+  .hint{margin-left:auto; font-size:12px; color:#6b7280; font-style:italic;}
+
+  .node{background:var(--card); border-left:6px solid var(--oit); border-radius:8px;
+        box-shadow:0 1px 3px rgba(0,0,0,.12); padding:10px 12px; margin:0 auto; max-width:340px;
+        cursor:pointer; transition:box-shadow .15s; position:relative;}
+  .node:hover{box-shadow:0 3px 10px rgba(0,0,0,.2);}
+  .node h4{font-size:13.5px; font-weight:600;}
+  .node .owner{font-size:11px; color:#6b7280; margin-top:2px;}
+  .node .detail{display:none; font-size:12px; color:#374151; margin-top:8px; border-top:1px dashed #d1d5db; padding-top:8px; line-height:1.45;}
+  .node.open .detail{display:block;}
+  .node::after{content:"+"; position:absolute; top:8px; right:10px; color:#9ca3af; font-weight:700;}
+  .node.open::after{content:"–";}
+
+  .decision{background:#fffbeb; border:2px solid var(--board); border-left:2px solid var(--board);
+            transform:none; border-radius:14px;}
+  .decision h4::before{content:"◆ "; color:var(--board);}
+  .endnode{border:2px solid #1f2937; border-left:2px solid #1f2937; border-radius:999px; text-align:center; background:#fff;}
+  .tbdnode{border:2px dashed var(--tbd); border-left:6px solid var(--tbd); background:#fffbeb;}
+
+  .r-requestor{border-left-color:var(--requestor);} .r-oit{border-left-color:var(--oit);}
+  .r-board{border-left-color:var(--board);} .r-steering{border-left-color:var(--steering);}
+  .r-leadership{border-left-color:var(--leadership);} .r-triage{border-left-color:var(--triage);}
+  .r-data{border-left-color:var(--data);} .r-ai{border-left-color:var(--ai);} .r-iids{border-left-color:var(--iids);}
+
+  .arrow{display:flex; flex-direction:column; align-items:center; color:var(--line); margin:2px 0;}
+  .arrow .stem{width:2px; height:14px; background:var(--line);}
+  .arrow .head{font-size:13px; line-height:8px; margin-top:-2px;}
+  .arrow .lbl{font-size:11px; color:#475569; background:var(--bg); padding:0 6px; margin:1px 0;}
+
+  .spine{max-width:760px; margin:0 auto;}
+  .split{display:flex; gap:18px; justify-content:center; align-items:flex-start; margin:6px 0;}
+  .branch{flex:1; min-width:0;}
+  .branch-label{text-align:center; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px;}
+
+  .flags{max-width:900px; margin:10px auto; background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px 16px;}
+  .flags h3{font-size:13px; margin-bottom:8px; color:#312e81;}
+  .flagrow{display:flex; gap:14px; flex-wrap:wrap;}
+  .flagcard{flex:1; min-width:260px; background:#fff; border-radius:8px; padding:10px 12px; font-size:12px; line-height:1.5; border-top:4px solid var(--data);}
+  .flagcard.ai{border-top-color:var(--ai);}
+  .flagcard b{font-size:12.5px;}
+  .flagnote{font-size:11px; color:#4338ca; margin-top:8px; font-style:italic;}
+
+  .tracks{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; max-width:1280px; margin:18px auto 0; align-items:start;}
+  .track{background:#fff; border-radius:12px; padding:14px 12px 18px; box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .track-a{border-top:6px solid var(--board);} .track-b{border-top:6px solid var(--oit);} .track-c{border-top:6px solid var(--iids);}
+  .track h2{font-size:15px; text-align:center; margin-bottom:2px;}
+  .track .tsub{font-size:11.5px; color:#6b7280; text-align:center; margin-bottom:12px;}
+  .track .node{max-width:100%;}
+
+  .merge{border:2px dashed var(--oit); border-radius:8px; padding:8px 10px; font-size:12px; color:#374151; background:#f9fafb; text-align:center;}
+  .footer-note{max-width:1280px; margin:26px auto 0; font-size:12px; color:#6b7280; line-height:1.6;}
+  .badge{display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:999px; color:#fff; margin-left:6px; vertical-align:middle;}
+  .badge.data{background:var(--data);} .badge.ai{background:var(--ai);} .badge.tbd{background:var(--tbd);}
+  @media (max-width:980px){ .tracks{grid-template-columns:1fr;} }
+  @media print{ body{padding:10px;} .node .detail{display:block;} .node::after{display:none;} }
+</style>
+</head>
+<body>
+
+<h1>Unified Technology Request Process <span style="font-weight:400;color:#b91c1c;">— DRAFT for feedback</span></h1>
+<div class="subtitle">University of Idaho · Integrated IT / Data / AI governance intake · Click any box for details</div>
+
+<div class="legend">
+  <span class="chip"><span class="swatch" style="background:var(--requestor)"></span>Requestor</span>
+  <span class="chip"><span class="swatch" style="background:var(--triage)"></span>Joint Triage Team</span>
+  <span class="chip"><span class="swatch" style="background:var(--oit)"></span>OIT &amp; IT Professionals</span>
+  <span class="chip"><span class="swatch" style="background:var(--board)"></span>Technology Advisory Boards</span>
+  <span class="chip"><span class="swatch" style="background:var(--steering)"></span>IT Steering Committee / DGC</span>
+  <span class="chip"><span class="swatch" style="background:var(--data)"></span>Data Governance</span>
+  <span class="chip"><span class="swatch" style="background:var(--ai)"></span>AI Governance</span>
+  <span class="chip"><span class="swatch" style="background:var(--iids)"></span>IIDS / RCDS</span>
+  <span class="chip"><span class="swatch" style="background:var(--leadership)"></span>University Leadership</span>
+  <span class="hint">◆ = decision point · dashed = process to be defined</span>
+</div>
+
+<!-- ======================= INTAKE SPINE ======================= -->
+<div class="spine">
+  <div class="node endnode" style="max-width:160px;"><h4>Start</h4></div>
+  <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+  <div class="node r-requestor"><h4>Single Intake Form</h4>
+    <div class="owner">Requestor · OIT support portal (revised IDEA form)</div>
+    <div class="detail">One form for every technology request: commercial software, subscriptions, renewals, in-house/vibe-coded applications, and early-stage ideas. Captures: business need; buy vs. build; data involved and classification; whether AI is built, embedded, or used on institutional data; integrations; funding source; urgency. Replaces separate entry points — requestors never need to know which governance process applies.</div>
+  </div>
+  <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+  <div class="node decision"><h4>Meets individual purchase criteria?</h4>
+    <div class="owner">Automated screening</div>
+    <div class="detail">Per Software Purchase Criteria: low-risk data only; individual license; not class/department-wide; self-funded; no OIT support or UI system integration; vendor not banned; current supported version. <b>AI tools:</b> individual subscriptions to frontier models (ChatGPT, Claude, Gemini, etc.) qualify for the fast lane <b>only if the tool is on the Approved AI Tools List</b> (maintained by the AI Governance Working Group / CDAIO) and the buyer attests to the tool's data-use conditions (e.g., low-risk data only). Unlisted AI tools always route to triage → AIGWG — and each AIGWG review adds the tool to the list (approved or banned), so the fast lane widens over time instead of the queue.</div>
+  </div>
+
+  <div class="split">
+    <div class="branch">
+      <div class="branch-label">Yes — fast lane</div>
+      <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+      <div class="node r-requestor"><h4>Automated approval → purchase</h4>
+        <div class="owner">Requestor · electronic notification</div>
+        <div class="detail">Electronic notification and instructions; automatic add to Application Portfolio; requestor makes purchase under individual-responsibility terms (T&amp;Cs, U of I email registration, purchasing rules). Unchanged from current IT governance fast lane.</div>
+      </div>
+      <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+      <div class="node endnode" style="max-width:180px;"><h4>End governance</h4></div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-label">No — full review</div>
+      <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+      <div class="node r-triage"><h4>Joint Triage Team review</h4>
+        <div class="owner">PMO + Data Governance Manager + CDAIO office + OIT Technical Product Manager · weekly</div>
+        <div class="detail">Single routing point for all three governance domains, in one pass:<br>
+        1. <b>Validate</b> and complete request information with requestor.<br>
+        2. <b>Existing solution?</b> TPM checks the Application Portfolio — if an existing product meets the need, route to standard IT Work Process and end governance.<br>
+        3. <b>Assign flags</b> — Data flag and/or AI flag (see panel below).<br>
+        4. <b>Route to track</b> — A (buy), B (built in-house app), or C (idea needing development).</div>
+      </div>
+      <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+      <div class="node decision"><h4>Existing solution meets need?</h4>
+        <div class="owner">Technical Product Managers</div>
+        <div class="detail">Yes → IT Work Process (configuration, licensing, access) → end governance. TPMs may directly approve expanded use of existing products, new departments, and no-cost integrations per current criteria — unless the use changes data classification (triggers Data flag) or adds AI capability (triggers AI flag).</div>
+      </div>
+      <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">No — route to track A, B, or C with flags attached</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= GOVERNANCE FLAGS ======================= -->
+<div class="flags">
+  <h3>Governance flags — assigned at triage, reviewed in parallel with the assessment stage of any track</h3>
+  <div class="flagrow">
+    <div class="flagcard"><b>DATA flag</b> <span class="badge data">DATA</span><br>
+      Triggered by: moderate/high-risk institutional data; new integrations with UI systems; a use that changes current data classification; new data domains entering the lakehouse.<br>
+      <b>Review:</b> Data Stewards Committee (existing data governance process — unchanged). Cross-domain conflicts, policy questions, or high-complexity decisions escalate to the <b>Data Governance Council</b>; unresolved matters to President's Core Team.</div>
+    <div class="flagcard ai"><b>AI flag</b> <span class="badge ai">AI</span><br>
+      Triggered by: solution builds, embeds, or applies AI/ML to institutional data or institutional decisions (including vendor AI features and vibe-coded tools).<br>
+      <b>Review:</b> AI Governance Working Group (nested under the Data Governance Council). Standard use cases: <b>CDAIO decides</b>. Material institutional or reputational exposure: escalate to <b>President's Core Team</b>.<br>
+      <b>Approved AI Tools List:</b> AIGWG decisions on individual AI tools are recorded on a published list with data-use conditions; listed tools qualify for fast-lane purchase with attestation, so routine subscriptions never queue for review twice.</div>
+  </div>
+  <div class="flagnote">Flag reviews return findings, conditions, and mitigations to the owning track — they inform, and can block, the track's approval decision. No request proceeds to purchase, development, or hosting with an unresolved flag.</div>
+</div>
+
+<div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+<!-- ======================= THREE TRACKS ======================= -->
+<div class="tracks">
+
+  <!-- TRACK A -->
+  <div class="track track-a">
+    <h2>Track A — Standard Software</h2>
+    <div class="tsub">Commercial purchase or subscription · revised IT governance path</div>
+
+    <div class="node r-oit"><h4>Project Scorecard</h4>
+      <div class="owner">PMO</div>
+      <div class="detail">PMO completes IDEA Project Scorecard and sends the request to the appropriate technology advisory board (Academic &amp; Learning Technology, Administrative Technology, Information Security, or Research Technology).</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-board"><h4>Advisory Board first review</h4>
+      <div class="owner">Technology Advisory Board</div>
+      <div class="detail">Board chair completes scorecard; board decides whether the request is approved for further review. Not approved → document decision and rationale, communicate with requestor (appeal available to IT Steering Committee).</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-oit"><h4>Assessment <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
+      <div class="owner">OIT + flag reviewers · simple or full</div>
+      <div class="detail">Simple or full assessment per board criteria: purchasing, financial, personnel, <b>vendor security assessment (CISO)</b>, IT work effort, schedule. <b>Data/AI flag reviews run in parallel here</b> — Data Stewards and/or AI Governance Working Group findings, conditions, and mitigations are returned before second review. One consolidated assessment package, not sequential hand-offs.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node decision"><h4>Approval level?</h4>
+      <div class="owner">Per approval criteria</div>
+      <div class="detail"><b>Advisory Board</b>: unit/department applications, no-cost course applications, classification-change uses, proofs of concept. <b>IT Steering Committee</b>: enterprise applications, student-cost applications, broad new technology classes. <b>Executive Leadership</b>: enterprise applications needing new funding; state/federal mandates. Funds-available check at each level; appeals move one level up.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">approved</span></div>
+
+    <div class="node r-board"><h4>Decision documented → purchase or project</h4>
+      <div class="owner">Board / Steering / Leadership</div>
+      <div class="detail">Document decision, concerns, mitigations, and requirements (including flag conditions). Purchase → requestor purchases. Project → convert to project via PMO. Either way: add to Application Portfolio.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+    <div class="node endnode" style="max-width:200px;"><h4>Portfolio + end</h4></div>
+  </div>
+
+  <!-- TRACK B -->
+  <div class="track track-b">
+    <h2>Track B — Built In-House App</h2>
+    <div class="tsub">Fully realized application (often vibe-coded) needing review &amp; hosting</div>
+
+    <div class="node r-oit"><h4>Technical intake &amp; documentation</h4>
+      <div class="owner">OIT TPM + builder (RCDS/IIDS or unit)</div>
+      <div class="detail">Builder documents architecture, stack, dependencies, data flows, accounts/secrets, and current hosting. Establishes what exists before anyone reviews it. Undocumented apps do not proceed.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-oit"><h4>Security review</h4>
+      <div class="owner">CISO / Information Security</div>
+      <div class="detail">Application security assessment: authentication/authorization, data handling and classification alignment, secrets management, dependency and supply-chain risk, logging. Replaces the vendor security assessment for in-house builds. Findings become required remediations.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-oit"><h4>Flag reviews <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
+      <div class="owner">Data Stewards · AI Gov Working Group</div>
+      <div class="detail">Run in parallel with security review. Data flag: stewards confirm appropriate data access, classification, and lakehouse integration pattern. AI flag: AIGWG reviews model use, prompts/outputs handling, and exposure level (CDAIO decides standard cases).</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node decision"><h4>OIT supportability &amp; acceptance gate</h4>
+      <div class="owner">OIT (Kali Armitage's org) · Gate 2</div>
+      <div class="detail">Can OIT take this over and maintain it? Checks: supported stack and hosting target; documentation and runbook; code ownership transferred; identified functional owner; lifecycle/renewal funding; monitoring plan. <b>Not supportable as-is</b> → return with required changes, or route to Track C for rework with IIDS/RCDS. This is the formal handoff gate between builders and operators.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">accepted</span></div>
+
+    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
+      <div class="owner">Process to be defined</div>
+      <div class="detail">Placeholder stage: ranks accepted in-house work against other demands on OIT/RCDS capacity (deployment effort, remediation work, ongoing support load). Prioritization model to be built out separately; expected to involve the IT Steering Committee / Data Governance Council shared meeting.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-oit"><h4>Hosting, handoff &amp; portfolio</h4>
+      <div class="owner">OIT</div>
+      <div class="detail">Remediations completed → deployed to OIT-managed hosting → added to Application Portfolio with named functional and technical owners → standard operations and lifecycle management.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+    <div class="node endnode" style="max-width:200px;"><h4>Operations + end</h4></div>
+  </div>
+
+  <!-- TRACK C -->
+  <div class="track track-c">
+    <h2>Track C — Idea / Concept</h2>
+    <div class="tsub">Needs development · referred to IIDS / RCDS</div>
+
+    <div class="node r-ai"><h4>Build registration &amp; AI seat <span class="badge ai">AI</span></h4>
+      <div class="owner">CDAIO office</div>
+      <div class="detail">Requesting a <b>Claude Enterprise seat</b> IS a Track C intake: the request registers the intended build before a line of code exists. Granting a seat attaches Gate 1 expectations (supported stack, hosting target, data-access pattern) from day one, so nothing built on an enterprise seat arrives at Track B as a surprise. Seats are a limited, managed resource: the CDAIO office allocates against registered builds and reclaims idle seats. Builds started without a seat or registration still enter here — retroactively, at triage.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-iids"><h4>Feasibility &amp; scoping</h4>
+      <div class="owner">IIDS / RCDS + requestor</div>
+      <div class="detail">IIDS/RCDS assesses the idea: problem definition, feasibility, rough effort, whether an existing or commercial tool would serve better (if so → back to Track A). Output: a scoped concept ready for standards review.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-oit"><h4>Early standards gate</h4>
+      <div class="owner">OIT + RCDS/IIDS · Gate 1</div>
+      <div class="detail">Before any build: agree on supported stack, hosting target, authentication pattern, data-access pattern (lakehouse/API, not direct source-system connections), and security requirements. Ensures what gets built is something OIT can later accept at Gate 2 — no more unsupportable surprises.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-data"><h4>Design-stage flag reviews <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
+      <div class="owner">Data Stewards · AI Gov Working Group</div>
+      <div class="detail">Data and AI review happen at design time, when changes are cheap: data access approved by stewards; AI use case classified by AIGWG (standard → CDAIO decides; high exposure → President's Core Team) before development effort is spent.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
+      <div class="owner">Process to be defined</div>
+      <div class="detail">Placeholder stage: scoped, standards-aligned, governance-cleared ideas enter a prioritized development queue for IIDS/RCDS capacity. Prioritization model to be built out separately.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">approved into queue</span></div>
+
+    <div class="node r-iids"><h4>Development</h4>
+      <div class="owner">IIDS / RCDS · OIT checkpoints</div>
+      <div class="detail">IIDS/RCDS builds against the agreed standards, with lightweight OIT checkpoints (architecture drift, dependency changes). Requestor validates functionality iteratively.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="merge">⤷ <b>Joins Track B</b> at <b>Security review</b>:<br>security assessment → OIT acceptance gate (Gate 2) → hosting &amp; handoff → Application Portfolio → operations.</div>
+  </div>
+</div>
+
+<!-- ======================= FOOTNOTES ======================= -->
+<div class="footer-note">
+  <b>Notes.</b>
+  (1) <b>Data governance is unchanged:</b> the Data Stewards Committee → Data Governance Council → President's Core Team path operates exactly as chartered; this process simply routes flagged requests into it at the right moment.
+  (2) <b>AI governance</b> follows the draft AI Governance Working Group charter: nested under the Data Governance Council, CDAIO holds decide authority on standard use cases, President's Core Team decides on matters with material institutional or reputational exposure.
+  (3) <b>Shared meetings:</b> the Data Governance Council currently convenes within IT Steering Committee meetings with segmented agendas — Track A escalations and flag escalations can be heard in one session.
+  (4) <b>Appeals</b> follow the existing IT governance pattern: one level up (Advisory Board → IT Steering Committee → Leadership).
+  (5) <b>Risk override:</b> software deemed by OIT to pose unacceptable risk may be removed or blocked regardless of approval path.
+  (6) Prioritization stages are placeholders — the prioritization model will be designed separately.
+  (7) <b>Approved AI Tools List:</b> maintained by AIGWG/CDAIO with per-tool data-use conditions; individual subscriptions to listed tools use the fast lane with attestation, unlisted tools route to triage.
+  (8) <b>Claude Enterprise seats</b> are allocated by the CDAIO office against registered builds (Track C entry) and reclaimed when idle.
+</div>
+
+<script>
+  document.querySelectorAll('.node').forEach(n=>{
+    if(n.classList.contains('endnode')) return;
+    n.addEventListener('click',()=>n.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
