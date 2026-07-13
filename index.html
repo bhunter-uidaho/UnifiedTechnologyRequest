@@ -290,4 +290,67 @@
 
     <div class="node r-oit"><h4>Early standards gate</h4>
       <div class="owner">OIT + RCDS/IIDS · Gate 1</div>
-      <div class="detail">Before any build: agree on supported stack, hosting target, authentication pattern, data-access pattern (lakehouse/API, not direct source-system connections), and security requirements. Ensures wh
+      <div class="detail">Before any build: agree on supported stack, hosting target, authentication pattern, data-access pattern (lakehouse/API, not direct source-system connections), and security requirements. Ensures what gets built is something OIT can later accept at Gate 2 — no more unsupportable surprises.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-data"><h4>Design-stage flag reviews <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
+      <div class="owner">Data Stewards · AI Gov Working Group</div>
+      <div class="detail">Data and AI review happen at design time, when changes are cheap: data access approved by stewards; AI use case classified by AIGWG (standard → CDAIO decides; high exposure → President's Core Team) before development effort is spent.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
+      <div class="owner">Process to be defined</div>
+      <div class="detail">Placeholder stage: scoped, standards-aligned, governance-cleared ideas enter a prioritized development queue for IIDS/RCDS capacity. Prioritization model to be built out separately.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">approved into queue</span></div>
+
+    <div class="node r-iids"><h4>Development</h4>
+      <div class="owner">IIDS / RCDS / OIT · shared responsibility</div>
+      <div class="detail">Development is a shared responsibility across IIDS, OIT, and resources in other units, built against the agreed standards with lightweight checkpoints (architecture drift, dependency changes). Requestor validates functionality iteratively. <b>Direction of travel:</b> IIDS returns to research-focused development over time while OIT takes on more administrative/academic builds — current and future role split is a parking-lot conversation.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="merge">⤷ <b>Joins Track B</b> at <b>Security review</b>:<br>security assessment → OIT acceptance gate (Gate 2) → hosting &amp; handoff → Application Portfolio → operations.</div>
+  </div>
+</div>
+
+<!-- ======================= PARKING LOT ======================= -->
+<div class="parkinglot">
+  <h3>Parking lot — open items to resolve</h3>
+  <div class="plsub">Tracked, not blocking. Items raised in design and in CIO/OIT feedback (July 2026).</div>
+  <div class="plgrid">
+    <div class="plitem"><span class="plnum">1</span><b>Prioritization model.</b> All three tracks now carry a TBD prioritization stage. One shared model or per-track? Criteria, owner, cadence — expected to involve the shared Steering/DGC forum.</div>
+    <div class="plitem"><span class="plnum">2</span><b>Pre-prioritization at triage.</b> Thresholds and early time-estimation method for deciding which requests get full scorecards / technical intake / scoping, so resources focus on operational requirements and strategic initiatives.</div>
+    <div class="plitem"><span class="plnum">3</span><b>Triage team composition &amp; logistics.</b> PMO removed per CIO input; IIDS seat proposed. Meeting cadence, quorum, intake tooling, and how the team maintains a university-wide perspective.</div>
+    <div class="plitem"><span class="plnum">4</span><b>Development role split.</b> AI development shared across IIDS, OIT, and units. Clarify current vs. future roles — long-term: IIDS refocuses on research development; OIT takes on more administrative/academic builds.</div>
+    <div class="plitem"><span class="plnum">5</span><b>Approved products by task — OIT to own.</b> OIT defines the product set per task and its very limited exceptions, replacing open-ended "low-risk data" self-attestation. Carve-out: individual frontier-AI-model subscriptions stay governed by the AIGWG/CDAIO Approved AI Tools List.</div>
+    <div class="plitem"><span class="plnum">6</span><b>Purchasing &amp; RFP integration.</b> Build procurement rules (RFP thresholds, sole-source, contract review) into Track A's purchase step in detail.</div>
+    <div class="plitem"><span class="plnum">7</span><b>Research software boundary.</b> This process covers administrative/academic tools; define routing and links for research software (Research Technology Advisory Board / RCDS channels).</div>
+    <div class="plitem"><span class="plnum">8</span><b>In-flight request migration.</b> Collect existing/pending requests into the single intake at launch, quickly, so there's one queue on day one.</div>
+    <div class="plitem"><span class="plnum">9</span><b>AI seat &amp; personal-license policy.</b> Whether U of I business builds require a Claude Enterprise seat; idle-seat reclamation; handling builds started on personal frontier-model licenses.</div>
+  </div>
+</div>
+
+<!-- ======================= FOOTNOTES ======================= -->
+<div class="footer-note">
+  <b>Notes.</b>
+  (1) <b>Data governance is unchanged:</b> the Data Stewards Committee → Data Governance Council → President's Core Team path operates exactly as chartered; this process simply routes flagged requests into it at the right moment.
+  (2) <b>AI governance</b> follows the draft AI Governance Working Group charter: nested under the Data Governance Council, CDAIO holds decide authority on standard use cases, President's Core Team decides on matters with material institutional or reputational exposure.
+  (3) <b>Shared meetings:</b> the Data Governance Council currently convenes within IT Steering Committee meetings with segmented agendas — Track A escalations and flag escalations can be heard in one session.
+  (4) <b>Appeals</b> follow the existing IT governance pattern: one level up (Advisory Board → IT Steering Committee → Leadership).
+  (5) <b>Risk override:</b> software deemed by OIT to pose unacceptable risk may be removed or blocked regardless of approval path.
+  (6) Prioritization stages are placeholders — the prioritization model will be designed separately.
+  (7) <b>Approved AI Tools List:</b> maintained by AIGWG/CDAIO with per-tool data-use conditions; individual subscriptions to listed tools use the fast lane with attestation, unlisted tools route to triage.
+  (8) <b>Claude Enterprise seats</b> are allocated by the CDAIO office against registered builds (Track C entry) and reclaimed when idle.
+</div>
+
+<script>
+  document.querySelectorAll('.node').forEach(n=>{
+    if(n.classList.contains('endnode')) return;
+    n.addEventListener('click',()=>n.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
