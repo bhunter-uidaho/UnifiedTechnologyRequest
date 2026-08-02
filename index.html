@@ -10,7 +10,7 @@
     --leadership:#9ca3af; --triage:#0f766e; --data:#1d4ed8; --ai:#7c3aed;
     --iids:#15803d; --end:#ffffff; --tbd:#d97706;
     --bg:#f6f5f2; --card:#ffffff; --line:#94a3b8;
-  }
+  }a
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1f2937; padding:24px 32px 60px;}
   h1{font-size:22px; letter-spacing:.3px;}
@@ -80,7 +80,7 @@
   .plnum{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--tbd); color:#fff; font-size:10.5px; font-weight:700; margin-right:6px;}
   @media (max-width:980px){ .plgrid{grid-template-columns:1fr;} }
   .badge{display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:999px; color:#fff; margin-left:6px; vertical-align:middle;}
-  .badge.data{background:var(--data);} .badge.ai{background:var(--ai);} .badge.tbd{background:var(--tbd);}
+  .badge.data{background:var(--data);} .badge.ai{background:var(--ai);} .badge.tbd{background:var(--tbd);} .badge.done{background:var(--iids);}
   @media (max-width:980px){ .tracks{grid-template-columns:1fr;} }
   @media print{ body{padding:10px;} .node .detail{display:block;} .node::after{display:none;} }
 </style>
@@ -89,7 +89,8 @@
 
 <h1>Unified Technology Request Process <span style="font-weight:400;color:#b91c1c;">— DRAFT for feedback</span></h1>
 <div class="subtitle">University of Idaho · Integrated IT / Data / AI governance intake · Click any box for details<br>
-<b>Scope:</b> administrative &amp; academic software and tools. Research software follows research computing processes (routing to be defined — see parking lot).</div>
+<b>Updated:</b> August 2026 — revised to incorporate answers recorded across the Governance Decision Worksheets (W01–W28). Green "DONE" badges mark stages with a settled answer; open items are called out in each box and summarized in the parking lot below.<br>
+<b>Scope:</b> administrative &amp; academic software and tools. Research-only software is screened out at the top of the flow — see the first decision box.</div>
 
 <div class="legend">
   <span class="chip"><span class="swatch" style="background:var(--requestor)"></span>Requestor</span>
@@ -109,16 +110,37 @@
   <div class="node endnode" style="max-width:160px;"><h4>Start</h4></div>
   <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
+  <div class="node decision"><h4>Research software only?</h4>
+    <div class="owner">Requestor self-screen · portal landing page · W24 (Barrie)</div>
+    <div class="detail">Research software = research funds (grants, startup, F&amp;A) + research data + research team only — all three, not any one. Draft portal sentence: "Building software solely for a research project — research funds, research data, your research team only? Use the Research Computing (RCDS) request process instead [link]. If you are purchasing software, or building software that will touch institutional data or systems, continue with this form."<br>
+    <b>Where it routes:</b> RCDS direct for build/scoping help. Research <i>purchases</i> still come through this intake and land at the Research Technology Advisory Board (RTAB) in Track A [RTAB chair to confirm they can absorb the volume].<br>
+    <b>Re-entry:</b> a research tool that starts touching institutional data/systems, gets adopted administratively, needs OIT hosting, or moves off research funds re-enters through this intake at triage, with prior research use noted. Detection stays soft — portfolio review, integration requests, and Track B intake are the natural surfacing points.<br>
+    <b>Still open:</b> Ben to encode this exact boundary in the W26 glossary ("research software," "institutional data") and the W04 routing tree.</div>
+  </div>
+  <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">No — continues into this process</span></div>
+
   <div class="node r-requestor"><h4>Single Intake Form</h4>
     <div class="owner">Requestor · OIT support portal (revised IDEA form)</div>
-    <div class="detail">One form for every technology request: commercial software, subscriptions, renewals, in-house/vibe-coded applications, and early-stage ideas. Captures: business need; buy vs. build; data involved and classification; whether AI is built, embedded, or used on institutional data; integrations; funding source; urgency. Replaces separate entry points — requestors never need to know which governance process applies. The portal page also carries instructions and links for related-but-separate processes (hardware purchasing, research computing, telecom), so one URL answers "where do I go?" Existing in-flight requests are collected into this intake at launch.</div>
+    <div class="detail">One form for every technology request: commercial software, subscriptions, renewals, in-house/vibe-coded applications, ideas, and Claude Enterprise seat requests. <b>Fields (W05):</b> requestor/unit, sponsor or supervisor, problem/need, "what are you requesting?" (buy / built app / idea / build-or-AI-seat registration — the A/B/C router), who will use it, data sensitivity, AI involvement (yes/no/not sure), funding source &amp; cost, plus optional urgency and strategic tie. Answers open conditional sections: buy → product/vendor/portfolio check; built app → hosting/stack/repo (feeds W16); idea → desired outcome; data at moderate+ or "not sure" → which systems/elements; AI yes/not-sure → what it does, which model, institutional data use, who's affected.<br>
+    <b>Fast lane:</b> buy + low-risk + individual + self-funded + no integration skips straight to attestation. Help text and inline definitions pull from the W26 glossary (in-app help and a glossary page, both). Links out to hardware purchasing and accessibility questions.<br>
+    <b>Launch migration (W25):</b> every open (not completed/denied) request from IDEA forms, the Pillar 5 operational-excellence survey, and IIDS's ClickUp backlog is swept into this intake at cutover; each requestor gets one notice: "Your previously accepted request for new technology has been transitioned to the university's new request tracking system. It is now request #xx and current status can be found at &lt;&lt;URL&gt;&gt;."</div>
   </div>
   <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
   <div class="node decision"><h4>Meets individual purchase criteria?</h4>
     <div class="owner">Automated screening</div>
-    <div class="detail">Per Software Purchase Criteria: low-risk data only; individual license; not class/department-wide; self-funded; no OIT support or UI system integration; vendor not banned; current supported version. <b>AI tools:</b> individual subscriptions to frontier models (ChatGPT, Claude, Gemini, etc.) qualify for the fast lane <b>only if the tool is on the Approved AI Tools List</b> (maintained by the AI Governance Working Group / CDAIO) and the buyer attests to the tool's data-use conditions (e.g., low-risk data only). Unlisted AI tools always route to triage → AIGWG — and each AIGWG review adds the tool to the list (approved or banned), so the fast lane widens over time instead of the queue.<br>
-    <b>Known weakness (per OIT):</b> self-attested "low-risk data only" is unreliable — people go beyond it, intentionally or not. OIT's recommended direction, and <b>OIT's to own</b>: a general <b>approved-products-by-task</b> set with only limited exceptions, rather than open-ended self-attestation. The one carve-out is individual subscriptions to frontier AI models, which are governed by the AIGWG/CDAIO Approved AI Tools List so each purchase isn't relitigated. See parking lot.</div>
+    <div class="detail"><b>Fast-lane questions, in order (W04) — all must hold:</b><br>
+    1. License/subscription to something already in the Application Portfolio or on the Approved Products / Approved AI Tools list?<br>
+    2. Touches only low-risk/public data?<br>
+    3. Individual license — not a class or department?<br>
+    4. Self-funded, no new institutional funds?<br>
+    5. No integration with UI systems (SSO, OneDrive, SharePoint, Banner)?<br>
+    6. No OIT support needed beyond install rights?<br>
+    7. Vendor not banned, current supported version?<br>
+    <b>AI carve-out (W06, Dan):</b> none — AI tools are held to the same fast-lane bar as everything else, governed through the Approved AI Tools List (see flags panel) rather than a separate rule.<br>
+    <b>Attestation text (W06):</b> buyer certifies the submitted information is accurate and agrees to: not violating research/grant requirements; reading and following vendor terms &amp; conditions; registering and using the product with a U of I email address; following federal/state law and university policy (APM, FSH); following U of I Purchasing and Pcard rules; and that the software will not require linking to university products/services (OneDrive, Outlook, department shares).<br>
+    <b>Audit (W06):</b> OIT samples 10% of fast-lane purchases quarterly. <b>False attestation:</b> treated as unacceptable use of technology resources under APM 30.12.<br>
+    <b>Approved products by task (W07):</b> categories are research / academic &amp; learning / administrative; first 10 task types — collaborative tools, individual AI subscription, document &amp; file management, financial management, HR management, work management, reporting, research management, student success, workflow management. Catalog lives in the TDX Application Portfolio, owned by the application owner, refreshed quarterly. Anything not auto-accepted routes to triage. <i>Sanctioned product per task is still open.</i></div>
   </div>
 
   <div class="split">
@@ -136,20 +158,19 @@
     <div class="branch">
       <div class="branch-label">No — full review</div>
       <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
-      <div class="node r-triage"><h4>Joint Triage Team review</h4>
-        <div class="owner">Data Governance Manager + CDAIO office + OIT Technical Product Manager + IIDS rep (proposed) · weekly</div>
-        <div class="detail">Single routing point for all three governance domains, in one pass, done from a university-wide perspective:<br>
-        1. <b>Validate</b> and complete request information with requestor.<br>
-        2. <b>Existing solution?</b> TPM checks the Application Portfolio — if an existing product meets the need, route to standard IT Work Process and end governance.<br>
-        3. <b>Assign flags</b> — Data, AI, and/or BUY flags (see panel below).<br>
-        4. <b>Effort estimate &amp; pre-prioritization</b> (process TBD) — a lightweight screen so full scorecards, technical intake, and scoping are only spent on requests aligned to operational requirements and strategic initiatives; the rest wait in a visible queue.<br>
-        5. <b>Route to track</b> — A (buy), B (built in-house app), or C (idea needing development).<br>
-        <i>Membership per CIO input: PMO removed at this stage; IIDS seat proposed. Logistics in parking lot.</i></div>
+      <div class="node r-triage"><h4>Joint Triage Team review <span class="badge done">DONE</span></h4>
+        <div class="owner">Data Governance Manager + CDAO office (Ben) + OIT TPM + IIDS rep · async, monthly sync</div>
+        <div class="detail"><b>Charter (W03):</b> members confirmed — Data Governance Manager, CDAO office (Ben), OIT TPM, IIDS rep (named alternates still open). Primary workflow is async: an automated notification/scoring/recording system lets each member score and log routing on their own time; a monthly synchronous meeting covers the full queue. Quorum: 3 of 4. Decisions logged directly in the guidance app. <b>SLA:</b> 5 business days, submission to routing decision. <b>Authority:</b> triage can decline outright; complaints or requests to reconsider go to the CIO and CDAO.<br>
+        <b>Steps:</b> 1. Validate request info with requestor. 2. Existing-solution check against the Application Portfolio. 3. Assign flags — DATA / AI / BUY (exact trigger wording below). 4. Effort class &amp; pre-prioritization (W02, Dan): S ≤4 weeks / M 5–12 weeks / L &gt;12 weeks (one-FTE basis); Tier 1 (SBOE/State/presidential mandate) through Tier 4 proceed to workup, others queue and are revisited each sprint; declines get: "Upon review, your request does not meet ROI or institutional impact goals or is not complete enough to be effectively evaluated. Please consider these factors and resubmit your request." A designated triage member gives the S/M/L estimate from past-work analogy and reviewer experience. 5. Route to Track A, B, or C.<br>
+        <b>A vs B vs C — exact wording (W04):</b> "What are you requesting?" → a commercial product to buy/subscribe = A; a working app already built in-house (incl. vibe-coded) needing review/hosting = B; an idea or need requiring something to be built = C.<br>
+        <b>Flag trigger wording (W04):</b> <i>DATA</i> — "Will this use, store, or connect to university data beyond low-risk/public, or change how existing data is classified or integrated?" <i>AI</i> — "Does this build, embed, or apply AI to institutional data or institutional decisions, including a vendor's AI features?" <i>BUY</i> — "Could a commercial product plausibly meet this need?"<br>
+        <b>Edge cases (W04):</b> built app that should be bought → BUY flag in B, hands back to A if buy wins; idea that's really a purchase → straight to A; renewal with new AI features → re-enters AI-flagged even if the base product is already in the portfolio; request spanning two tracks → primary deliverable sets the track, rest becomes a linked child request; existing solution found later → back through triage marked "existing solution."<br>
+        <b>What the requestor sees after routing:</b> assigned track, flags, expected review lane, named next reviewer, and the 5-day SLA clock — one trackable request record.</div>
       </div>
       <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
       <div class="node decision"><h4>Existing solution meets need?</h4>
         <div class="owner">Technical Product Managers</div>
-        <div class="detail">Yes → IT Work Process (configuration, licensing, access) → end governance. TPMs may directly approve expanded use of existing products, new departments, and no-cost integrations per current criteria — unless the use changes data classification (triggers Data flag) or adds AI capability (triggers AI flag).</div>
+        <div class="detail">Yes → IT Work Process (configuration, licensing, access) → end governance. TPMs may directly approve expanded use of existing products, new departments, and no-cost integrations per current criteria — unless the use changes data classification (triggers Data flag) or adds AI capability (triggers AI flag). Solutions discovered later (e.g. mid-scoping) route back through triage marked "existing solution" per the W04 edge case.</div>
       </div>
       <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">No — route to track A, B, or C with flags attached</span></div>
     </div>
@@ -161,15 +182,17 @@
   <h3>Governance flags — assigned at triage, reviewed in parallel with the assessment stage of any track</h3>
   <div class="flagrow">
     <div class="flagcard"><b>DATA flag</b> <span class="badge data">DATA</span><br>
-      Triggered by: moderate/high-risk institutional data; new integrations with UI systems; a use that changes current data classification; new data domains entering the lakehouse.<br>
-      <b>Review:</b> Data Stewards Committee (existing data governance process — unchanged). Cross-domain conflicts, policy questions, or high-complexity decisions escalate to the <b>Data Governance Council</b>; unresolved matters to President's Core Team.</div>
+      <b>Triggers (W10):</b> moderate/high-risk data; new integration to a system of record (Banner, Canvas, lakehouse, HR, finance); a use that changes existing data classification, access, or repurposes it; a new domain or governed data product entering the lakehouse; requestor answered "not sure" on data sensitivity (fail-safe auto-fire).<br>
+      <b>Review:</b> Data Stewards Committee (existing process, unchanged). Cross-domain conflicts, policy questions, or high-complexity decisions escalate to the Data Governance Council; unresolved matters to President's Core Team.<br>
+      <b>Still open:</b> the Data Stewards Committee and incoming Data Governance Manager haven't committed to an SLA number yet — target is async-first, matching the 5-day triage rhythm, with an expedite path for compliance deadlines/incidents. Domain-to-steward routing map waits on the Data Stewards roster. Findings return to the owning track in the same decision-record format as the AI flag (right).</div>
     <div class="flagcard ai"><b>AI flag</b> <span class="badge ai">AI</span><br>
-      Triggered by: solution builds, embeds, or applies AI/ML to institutional data or institutional decisions (including vendor AI features and vibe-coded tools).<br>
-      <b>Review:</b> AI Governance Working Group (nested under the Data Governance Council). Standard use cases: <b>CDAIO decides</b>. Material institutional or reputational exposure: escalate to <b>President's Core Team</b>.<br>
-      <b>Approved AI Tools List:</b> AIGWG decisions on individual AI tools are recorded on a published list with data-use conditions; listed tools qualify for fast-lane purchase with attestation, so routine subscriptions never queue for review twice.</div>
+      <b>Triggered by:</b> solution builds, embeds, or applies AI/ML to institutional data or institutional decisions (including vendor AI features and vibe-coded tools).<br>
+      <b>Review checklist (W08, up to 10 items):</b> training-data use, retention/deletion, tenancy &amp; isolation, contract/DPA-BAA, auth &amp; admin controls, data residency &amp; subprocessors, security attestations (SOC 2/ISO/HECVAT), compliance fit (FERPA/HIPAA/WCAG), IP &amp; output ownership, cost model (incl. hidden token costs). <b>Conditions taxonomy:</b> each tool is cleared to a ceiling — low/public only (most consumer tiers), moderate (enterprise tier, no-train + DPA), or high/regulated (contract + BAA + isolation, rare) — plus a prohibited state and per-tool conditions.<br>
+      <b>First tools to review:</b> ChatGPT, Claude, Gemini, Microsoft Copilot, NotebookLM, GitHub Copilot, Perplexity. <b>Published</b> as a searchable table on the guidance app: tool + tier, cleared-to data ceiling, conditions, approved uses/examples, how to get a license, review/next-review dates, owner contact. <b>Re-review:</b> vendor terms change, annual cycle, security incident, new tier/feature, or contract change; appeal goes to AIGWG (standard), CDAIO (close calls), President's Core Team (per the material-exposure rubric).<br>
+      <b>Authorization (W09):</b> AIGWG nests under the Data Governance Council via a charter amendment — on hold until the two divergent DGC charter drafts are reconciled, then next joint DGC/Steering agenda. <b>Material exposure</b> (escalates to President's Core Team): affects consequential decisions about people (admissions/grades/financial aid/employment/discipline); public-facing "as the university"; uses high-risk/regulated data or trains on institutional data; regulatory/legal/contractual exposure; novel or autonomous action (writes to systems, sends comms, moves money without sign-off). <b>CDAIO decide mechanics:</b> standing decision record (request ID, use case, data tier, tool, standard/material call, decision, conditions, date) logged against the request — 5 business days for standard cases (async); material cases follow Core Team cadence.</div>
     <div class="flagcard sw"><b>BUY flag</b> <span class="badge sw">BUY</span><br>
       Triggered by: a standard/commercial product likely serves the need — even if the request arrived as a build idea or in-house app.<br>
-      <b>Review:</b> routes through the IT governance path (Track A): advisory board review, vendor security assessment, purchasing rules. Buy-vs-build is decided <i>before</i> development resources are spent — some things will be bought, not built, even with an AI-aided development focus.</div>
+      <b>Scoring questions (W11, Dan):</b> open source vs. vendor; 3-year TCO comparison; time to implementation; vendor security record; integration fit. <b>Market scan:</b> requestor supplies an initial scan when they want to buy. <b>Threshold to flip to Track A:</b> is it cheaper overall to buy-and-maintain than build-and-maintain over 3 years? <b>Recorded</b> in the same system tracking all requests, for reporting. Buy-vs-build is decided before development resources are spent.</div>
   </div>
   <div class="flagnote">Flag reviews return findings, conditions, and mitigations to the owning track — they inform, and can block, the track's approval decision. No request proceeds to purchase, development, or hosting with an unresolved flag.</div>
 </div>
@@ -186,25 +209,25 @@
 
     <div class="node r-oit"><h4>Project Scorecard</h4>
       <div class="owner">PMO</div>
-      <div class="detail">PMO completes IDEA Project Scorecard and sends the request to the appropriate technology advisory board (Academic &amp; Learning Technology, Administrative Technology, Information Security, or Research Technology).</div>
+      <div class="detail">PMO completes IDEA Project Scorecard and sends the request to the appropriate technology advisory board (Academic &amp; Learning Technology, Administrative Technology, Information Security, or Research Technology). <i>W12 scorecard-field refresh for AI-era requests still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-board"><h4>Advisory Board first review</h4>
       <div class="owner">Technology Advisory Board</div>
-      <div class="detail">Board chair completes scorecard; board decides whether the request is approved for further review. Not approved → document decision and rationale, communicate with requestor (appeal available to IT Steering Committee).</div>
+      <div class="detail">Board chair completes scorecard; board decides whether the request is approved for further review. Not approved → document decision and rationale, communicate with requestor (appeal available to IT Steering Committee/DGC). <i>W12 criteria mark-up for AI-era requests still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-oit"><h4>Assessment <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
       <div class="owner">OIT + flag reviewers · simple or full</div>
-      <div class="detail">Simple or full assessment per board criteria: purchasing, financial, personnel, <b>vendor security assessment (CISO)</b>, IT work effort, schedule. <b>Data/AI flag reviews run in parallel here</b> — Data Stewards and/or AI Governance Working Group findings, conditions, and mitigations are returned before second review. One consolidated assessment package, not sequential hand-offs.</div>
+      <div class="detail">Simple or full assessment per board criteria: purchasing, financial, personnel, vendor security assessment (CISO), IT work effort, schedule. Data/AI flag reviews run in parallel here — findings, conditions, and mitigations return before second review. One consolidated assessment package, not sequential hand-offs. <i>W13 simple-vs-full trigger and consolidated package contents still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node decision"><h4>Approval level?</h4>
       <div class="owner">Per approval criteria</div>
-      <div class="detail"><b>Advisory Board</b>: unit/department applications, no-cost course applications, classification-change uses, proofs of concept. <b>IT Steering Committee</b>: enterprise applications, student-cost applications, broad new technology classes. <b>Executive Leadership</b>: enterprise applications needing new funding; state/federal mandates. Funds-available check at each level; appeals move one level up.</div>
+      <div class="detail">Advisory Board: unit/department applications, no-cost course applications, classification-change uses, proofs of concept. IT Steering Committee: enterprise applications, student-cost applications, broad new technology classes. Executive Leadership: enterprise applications needing new funding; state/federal mandates. Funds-available check at each level; appeals move one level up. <i>W14 boundary/dollar thresholds and auto-escalation list still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">approved</span></div>
 
@@ -214,15 +237,15 @@
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
-    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
-      <div class="owner">Process to be defined</div>
-      <div class="detail">Placeholder stage (per CIO feedback): approved purchases and projects also consume OIT implementation resources and must be ranked alongside in-house work. Same future prioritization model as Tracks B and C.</div>
+    <div class="node r-triage"><h4>Prioritization <span class="badge done">DONE</span></h4>
+      <div class="owner">Triage team scores async · Steering/DGC forum ratifies</div>
+      <div class="detail">Shared model across all three tracks (W01, stage A5): scored on <b>Impact</b>, <b>Risk</b>, <b>Cost</b>, <b>Feasibility</b> — 25% each for now, 1–5 scale (1 = single-team reach / no new exposure / negligible cost / major unknowns; 5 = university-wide reach / high-risk or heavy security work / major cost / proven and ready). Triage scores as requests arrive; the shared Steering/DGC forum ratifies the ranked order monthly or when the queue shifts materially. <b>Expedite:</b> hard compliance deadline, active security/data incident, or Core Team sponsorship — invoked by the CDAIO or Steering chair. Queue published on the guidance app.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-oit"><h4>Purchase or project</h4>
       <div class="owner">Requestor / PMO · Purchasing rules apply</div>
-      <div class="detail">Purchasing rules built in at this step: RFP thresholds, sole-source justification, contract review. Purchase → requestor purchases per procurement process. Project → convert to project via PMO. Either way: add to Application Portfolio.</div>
+      <div class="detail">Purchasing rules built in at this step: RFP thresholds, sole-source justification, contract review. Purchase → requestor purchases per procurement process. Project → convert to project via PMO. Either way: add to Application Portfolio. <i>W15 threshold table and Purchasing hand-off points still open — Purchasing office sign-off pending.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
     <div class="node endnode" style="max-width:200px;"><h4>Portfolio + end</h4></div>
@@ -235,37 +258,37 @@
 
     <div class="node r-oit"><h4>Technical intake &amp; documentation</h4>
       <div class="owner">OIT TPM + builder (RCDS/IIDS, OIT, or unit)</div>
-      <div class="detail">Builder documents architecture, stack, dependencies, data flows, accounts/secrets, and current hosting. Establishes what exists before anyone reviews it. Undocumented apps do not proceed.</div>
+      <div class="detail">Builder documents architecture, stack, dependencies, data flows, accounts/secrets, and current hosting. Establishes what exists before anyone reviews it. Undocumented apps do not proceed. <i>W16 required-artifacts checklist, submission-template format, repo-access norms, and bounce rule are all still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-oit"><h4>Security review</h4>
       <div class="owner">CISO / Information Security</div>
-      <div class="detail">Application security assessment: authentication/authorization, data handling and classification alignment, secrets management, dependency and supply-chain risk, logging. Replaces the vendor security assessment for in-house builds. Findings become required remediations.</div>
+      <div class="detail">Application security assessment: authentication/authorization, data handling and classification alignment, secrets management, dependency and supply-chain risk, logging. Replaces the vendor security assessment for in-house builds. Findings become required remediations. <i>W17 baseline standard, severity definitions, remediation SLAs, and review turnaround are all still open.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-oit"><h4>Flag reviews <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
       <div class="owner">Data Stewards · AI Gov Working Group</div>
-      <div class="detail">Run in parallel with security review. Data flag: stewards confirm appropriate data access, classification, and lakehouse integration pattern. AI flag: AIGWG reviews model use, prompts/outputs handling, and exposure level (CDAIO decides standard cases).</div>
+      <div class="detail">Run in parallel with security review. Data flag: stewards confirm appropriate data access, classification, and lakehouse integration pattern. AI flag: AIGWG reviews model use, prompts/outputs handling, and exposure level (CDAIO decides standard cases). See flags panel above for full detail.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
-    <div class="node decision"><h4>OIT supportability &amp; acceptance gate</h4>
+    <div class="node decision"><h4>OIT supportability &amp; acceptance gate <span class="badge done">DONE</span></h4>
       <div class="owner">OIT (Kali Armitage's org) · Gate 2</div>
-      <div class="detail">Can OIT take this over and maintain it? Checks: supported stack and hosting target; documentation and runbook; code ownership transferred; identified functional owner; lifecycle/renewal funding; monitoring plan. <b>Not supportable as-is</b> → return with required changes, or route to Track C for rework with IIDS/RCDS. This is the formal handoff gate between builders and operators.</div>
+      <div class="detail"><b>Checklist (W18):</b> supported technology stack; completed security review; docs/runbook; built through the established software development process; clear maintenance/funding ownership; named application owner in the requesting unit; monitoring plan. <b>Lifecycle funding:</b> requesting unit pays ongoing hosting/maintenance unless central funding is allocated. <b>Named owner commits to:</b> ongoing testing, accepting prioritization calls, and flagging changing functional/compliance requirements. <b>Not supportable as-is</b> → return with required changes, or route to Track C for rework with IIDS/RCDS. <i>Still open: the criteria that pick return-with-changes vs. full rework via Track C.</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">accepted</span></div>
 
-    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
-      <div class="owner">Process to be defined</div>
-      <div class="detail">Placeholder stage: ranks accepted in-house work against other demands on OIT/RCDS capacity (deployment effort, remediation work, ongoing support load). Prioritization model to be built out separately; expected to involve the IT Steering Committee / Data Governance Council shared meeting.</div>
+    <div class="node r-triage"><h4>Prioritization <span class="badge done">DONE</span></h4>
+      <div class="owner">Triage team scores async · Steering/DGC forum ratifies</div>
+      <div class="detail">Same shared model as Track A (W01, stage B4) — Impact / Risk / Cost / Feasibility, 25% each, ratified monthly by the Steering/DGC forum, with the same expedite rule. Ranks accepted in-house work against other demands on OIT/RCDS capacity.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-oit"><h4>Hosting, handoff &amp; portfolio</h4>
       <div class="owner">OIT</div>
-      <div class="detail">Remediations completed → deployed to OIT-managed hosting → added to Application Portfolio with named functional and technical owners → standard operations and lifecycle management.</div>
+      <div class="detail">Remediations completed → deployed to OIT-managed hosting → added to Application Portfolio with named functional and technical owners → standard operations and lifecycle management (funding rule per W18, above).</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
     <div class="node endnode" style="max-width:200px;"><h4>Operations + end</h4></div>
@@ -276,39 +299,49 @@
     <h2>Track C — Idea / Concept</h2>
     <div class="tsub">Needs development · referred to IIDS / RCDS</div>
 
-    <div class="node r-ai"><h4>Build registration &amp; AI seat <span class="badge ai">AI</span></h4>
+    <div class="node r-ai"><h4>Build registration &amp; AI seat <span class="badge ai">AI</span> <span class="badge done">DONE</span></h4>
       <div class="owner">CDAIO office</div>
-      <div class="detail">Requesting a <b>Claude Enterprise seat</b> IS a Track C intake: the request registers the intended build before a line of code exists. Granting a seat attaches Gate 1 expectations (supported stack, hosting target, data-access pattern) from day one, so nothing built on an enterprise seat arrives at Track B as a surprise. Seats are a limited, managed resource: the CDAIO office allocates against registered builds and reclaims idle seats. Builds started without a seat or registration still enter here — retroactively, at triage.</div>
+      <div class="detail">Requesting a Claude Enterprise seat IS the Track C intake (W20): a seat requires a registered build — requesting the seat registers it — plus supervisor/unit endorsement. Faculty/staff eligible directly; students only on a sponsored institutional build under a faculty/staff sponsor. Builds started without a seat or registration still enter here retroactively, at triage.<br>
+      <b>Reclamation:</b> 30 days idle → automated notice ("confirm continued need or the seat is reclaimed on [date]"); 45 days → reclaimed unless re-justified to the CDAIO office. Seats also return to the pool when a build completes/hands off or the holder leaves the role.<br>
+      <i>Still open: the personal-license rule for business builds on personal accounts (in progress via email) and seat count/waitlist/expansion trigger (pending a number from Dan).</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
-    <div class="node r-iids"><h4>Feasibility &amp; scoping</h4>
+    <div class="node r-iids"><h4>Feasibility &amp; scoping <span class="badge done">DONE</span></h4>
       <div class="owner">IIDS / RCDS + requestor</div>
-      <div class="detail">IIDS/RCDS assesses the idea: problem definition, feasibility, rough effort, whether an existing or commercial tool would serve better (if so → back to Track A). Output: a scoped concept ready for standards review.</div>
+      <div class="detail"><b>Template (W21, Barrie):</b> problem &amp; business need, users &amp; scope, success criteria, effort class (S/M/L per W02), buy-check result, recommended builder (per W23) — plus data &amp; AI touchpoints, constraints &amp; dependencies, and a SaaS-replacement/competing-quote check. Most fields pre-fill from intake/triage; the requestor never re-keys anything.<br>
+      <b>SLA:</b> IIDS declines to commit a number until intake/tracking/queue run through the guidance app (W27) — no published SLA exists for the current TDX-based process either. <b>Sign-off:</b> IIDS/RCDS scoping lead signs the technical content; requestor concurrence recorded (doesn't block); if the recommended builder is OIT or a unit, that lead acknowledges before Gate 1.<br>
+      <b>If scoping says buy:</b> "Scoping finds a commercial product likely meets this need ([product or category]). BUY flag recommended; the request returns to triage for routing to Track A. The scoping output is attached so nothing is re-gathered." Same hand-back when scoping discovers the thing already exists or is being built, marked "existing solution."</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
-    <div class="node r-oit"><h4>Early standards gate</h4>
+    <div class="node r-oit"><h4>Early standards gate <span class="badge done">DONE</span></h4>
       <div class="owner">OIT + RCDS/IIDS · Gate 1</div>
-      <div class="detail">Before any build: agree on supported stack, hosting target, authentication pattern, data-access pattern (lakehouse/API, not direct source-system connections), and security requirements. Ensures what gets built is something OIT can later accept at Gate 2 — no more unsupportable surprises.</div>
+      <div class="detail"><b>Approved stack (W19, Dan — will evolve):</b> FastAPI+Uvicorn backend; React+Vite+TypeScript frontend; PostgreSQL (pgvector/pgaudit/pgsodium, containerized per app); SQLAlchemy+Alembic; uv/pyproject.toml; Ruff+Pyright and Biome for lint/format; pytest and Vitest+Testing Library; Azure Pipelines (GitHub Actions under review); ArgoCD+Kustomize; ADO (GitHub Enterprise under review); Entra ID auth (OAuth2/OIDC); MS Graph for email; PostgreSQL session storage; 1Password Connect for secrets; OpenTelemetry/Prometheus/Jaeger/Splunk for observability; AI model gateway via Mindrouter (others TBD).<br>
+      <b>Hosting, in preference order:</b> 1) on-prem OIT Kubernetes + on-prem AI sovereign hardware; 2) OIT-supported OCI Kubernetes + on-prem AI sovereign hardware; 3) Azure. <b>Auth:</b> SSO through the current OIT-supported mechanism (Entra ID).<br>
+      <i>Still open: the data-access pattern (lakehouse/API vs. direct source-system connections — depends on the application; Ben to confirm) and the exception process (OIT will research requested exceptions — mechanism not yet written).</i></div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
     <div class="node r-data"><h4>Design-stage flag reviews <span class="badge data">DATA</span><span class="badge ai">AI</span></h4>
       <div class="owner">Data Stewards · AI Gov Working Group</div>
-      <div class="detail">Data and AI review happen at design time, when changes are cheap: data access approved by stewards; AI use case classified by AIGWG (standard → CDAIO decides; high exposure → President's Core Team) before development effort is spent.</div>
+      <div class="detail">Data and AI review happen at design time, when changes are cheap: data access approved by stewards; AI use case classified by AIGWG (standard → CDAIO decides; high exposure → President's Core Team) before development effort is spent. See flags panel above for full detail.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
-    <div class="node tbdnode"><h4>Prioritization <span class="badge tbd">TBD</span></h4>
-      <div class="owner">Process to be defined</div>
-      <div class="detail">Placeholder stage: scoped, standards-aligned, governance-cleared ideas enter a prioritized development queue for IIDS/RCDS capacity. Prioritization model to be built out separately.</div>
+    <div class="node r-triage"><h4>Prioritization <span class="badge done">DONE</span></h4>
+      <div class="owner">Triage team scores async · Steering/DGC forum ratifies</div>
+      <div class="detail">Same shared model as Tracks A and B (W01, stage C4) — Impact / Risk / Cost / Feasibility, 25% each, ratified monthly, same expedite rule. Scoped, standards-aligned, governance-cleared ideas enter the prioritized IIDS/RCDS development queue.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">approved into queue</span></div>
 
-    <div class="node r-iids"><h4>Development</h4>
+    <div class="node r-iids"><h4>Development <span class="badge done">DONE</span></h4>
       <div class="owner">IIDS / RCDS / OIT · shared responsibility</div>
-      <div class="detail">Development is a shared responsibility across IIDS, OIT, and resources in other units, built against the agreed standards with lightweight checkpoints (architecture drift, dependency changes). Requestor validates functionality iteratively. <b>Direction of travel:</b> IIDS returns to research-focused development over time while OIT takes on more administrative/academic builds — current and future role split is a parking-lot conversation.</div>
+      <div class="detail"><b>Cadence (W22, Barrie):</b> milestone-based baseline, plus event-triggered regardless of calendar (new external dependency, data-access change, auth change, new/changed AI use, hosting change). S-effort builds run async — checklist submitted in the app, a meeting only if a trigger fires or the reviewer asks; a well-specified S build with an approved dev environment can come back for testing in hours. Every checkpoint logs to the build's record — the audit trail Gate 2 reads.<br>
+      <b>Checklist:</b> Gate 1 conformance (stack/hosting/auth/data-access still as agreed); architecture drift vs. scoped design; dependency delta (SBOM updated); data/AI-use changes (re-fires the DATA/AI flag review — exact mechanism still to confirm with Ben); secrets &amp; repo hygiene. Scored against published standards with accept/reject rubrics; rejections come with a remediation checklist.<br>
+      <b>OIT staffing:</b> one named reviewer per build (proposed from OIT Applications &amp; Data or the TPM function — Dan to name), ~1–2 hrs/checkpoint, same reviewer through Gate 2 where practical.<br>
+      <b>Drift escalation:</b> stops work — direct source-system connection, unapproved stack/hosting, new AI use or higher data tier without flag review, secrets in the repo. Noted for next checkpoint — minor dependency adds, in-scope UI/scope drift, doc gaps. Disputes go to Dan and Barrie jointly (strawman, pending reconciliation with the W28 appeal path).<br>
+      <b>Direction of travel:</b> IIDS refocuses toward research-focused development over time; OIT takes on more administrative/academic builds. Current-vs-future split is still an open, facilitated conversation — see parking lot.</div>
     </div>
     <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
 
@@ -319,17 +352,20 @@
 <!-- ======================= PARKING LOT ======================= -->
 <div class="parkinglot">
   <h3>Parking lot — open items to resolve</h3>
-  <div class="plsub">Tracked, not blocking. Items raised in design and in CIO/OIT feedback (July 2026).</div>
+  <div class="plsub">Tracked, not blocking. Reflects worksheet status as of August 2026 — full detail (including who's needed for each) is in the companion Outstanding Decisions worksheet.</div>
   <div class="plgrid">
-    <div class="plitem"><span class="plnum">1</span><b>Prioritization model.</b> All three tracks now carry a TBD prioritization stage. One shared model or per-track? Criteria, owner, cadence — expected to involve the shared Steering/DGC forum.</div>
-    <div class="plitem"><span class="plnum">2</span><b>Pre-prioritization at triage.</b> Thresholds and early time-estimation method for deciding which requests get full scorecards / technical intake / scoping, so resources focus on operational requirements and strategic initiatives.</div>
-    <div class="plitem"><span class="plnum">3</span><b>Triage team composition &amp; logistics.</b> PMO removed per CIO input; IIDS seat proposed. Meeting cadence, quorum, intake tooling, and how the team maintains a university-wide perspective.</div>
-    <div class="plitem"><span class="plnum">4</span><b>Development role split.</b> AI development shared across IIDS, OIT, and units. Clarify current vs. future roles — long-term: IIDS refocuses on research development; OIT takes on more administrative/academic builds.</div>
-    <div class="plitem"><span class="plnum">5</span><b>Approved products by task — OIT to own.</b> OIT defines the product set per task and its very limited exceptions, replacing open-ended "low-risk data" self-attestation. Carve-out: individual frontier-AI-model subscriptions stay governed by the AIGWG/CDAIO Approved AI Tools List.</div>
-    <div class="plitem"><span class="plnum">6</span><b>Purchasing &amp; RFP integration.</b> Build procurement rules (RFP thresholds, sole-source, contract review) into Track A's purchase step in detail.</div>
-    <div class="plitem"><span class="plnum">7</span><b>Research software boundary.</b> This process covers administrative/academic tools; define routing and links for research software (Research Technology Advisory Board / RCDS channels).</div>
-    <div class="plitem"><span class="plnum">8</span><b>In-flight request migration.</b> Collect existing/pending requests into the single intake at launch, quickly, so there's one queue on day one.</div>
-    <div class="plitem"><span class="plnum">9</span><b>AI seat &amp; personal-license policy.</b> Whether U of I business builds require a Claude Enterprise seat; idle-seat reclamation; handling builds started on personal frontier-model licenses.</div>
+    <div class="plitem"><span class="plnum">1</span><b>Development role split (W23).</b> Barrie's opening position only, not a settled answer — blocked on W19 (stacks/deployment targets) and W18 (lifecycle funding) landing first. Open: unit self-build enablement/templates, a current project inventory, a defined transition period, and success metrics for AI-era development pace. Needs a facilitated Dan/Barrie/Ben conversation.</div>
+    <div class="plitem"><span class="plnum">2</span><b>Sanctioned products by task (W07).</b> Categories, exception path, and catalog home are set; the actual sanctioned-product-per-task list and cleared data tier are still blank.</div>
+    <div class="plitem"><span class="plnum">3</span><b>Advisory board &amp; assessment mechanics (W12–W14).</b> Entirely open: AI-era scorecard/criteria changes, simple-vs-full assessment trigger and package contents, and the approval-level dollar/boundary matrix.</div>
+    <div class="plitem"><span class="plnum">4</span><b>Purchasing &amp; RFP integration (W15).</b> Threshold table, sole-source documentation, and Purchasing hand-off points not yet mapped; needs Purchasing office sign-off.</div>
+    <div class="plitem"><span class="plnum">5</span><b>Technical intake &amp; security review standards (W16, W17).</b> Both entirely open — no required-artifacts checklist or submission template, no OWASP baseline, no severity/remediation SLAs yet.</div>
+    <div class="plitem"><span class="plnum">6</span><b>Gate 1/2 loose ends (W18, W19).</b> Return-with-changes vs. full-rework criteria (Gate 2), and the data-access pattern plus exception process (Gate 1) are the two pieces still blank.</div>
+    <div class="plitem"><span class="plnum">7</span><b>DATA flag SLA &amp; routing map (W10).</b> Stewards haven't committed to a turnaround number yet; the domain-to-steward routing map waits on the Data Stewards roster.</div>
+    <div class="plitem"><span class="plnum">8</span><b>AIGWG charter authorization (W09).</b> Amendment route is chosen but on hold until the two divergent DGC charter drafts are reconciled.</div>
+    <div class="plitem"><span class="plnum">9</span><b>Personal-license rule &amp; seat count (W20).</b> Eligibility and reclamation are set; the personal-account rule is being worked out by email, and seat count/waitlist needs a number from Dan.</div>
+    <div class="plitem"><span class="plnum">10</span><b>Guidance app ownership &amp; build path (W27).</b> MVP scope is set (intake + routing + triage queue + status view); product owner (Dan/Barrie, in discussion), builder/platform, and pilot registration are all still open.</div>
+    <div class="plitem"><span class="plnum">11</span><b>Appeals &amp; risk-override documentation (W28).</b> Appeal path confirmed (Board → Steering/DGC → Leadership, with senior leadership represented); appeal-grounds wording is unfinished and the risk-override statement hasn't been drafted.</div>
+    <div class="plitem"><span class="plnum">12</span><b>Research software boundary (W24).</b> Definition and routing sentence are drafted (see top of flow); still needs the RTAB chair to confirm receiving capacity and Ben to encode it in the W26 glossary and W04 routing tree.</div>
   </div>
 </div>
 
@@ -337,13 +373,14 @@
 <div class="footer-note">
   <b>Notes.</b>
   (1) <b>Data governance is unchanged:</b> the Data Stewards Committee → Data Governance Council → President's Core Team path operates exactly as chartered; this process simply routes flagged requests into it at the right moment.
-  (2) <b>AI governance</b> follows the draft AI Governance Working Group charter: nested under the Data Governance Council, CDAIO holds decide authority on standard use cases, President's Core Team decides on matters with material institutional or reputational exposure.
+  (2) <b>AI governance</b> follows the draft AI Governance Working Group charter: nested under the Data Governance Council via charter amendment (on hold pending reconciliation of two divergent DGC charter drafts — W09), CDAIO holds decide authority on standard use cases, President's Core Team decides on matters with material institutional or reputational exposure.
   (3) <b>Shared meetings:</b> the Data Governance Council currently convenes within IT Steering Committee meetings with segmented agendas — Track A escalations and flag escalations can be heard in one session.
-  (4) <b>Appeals</b> follow the existing IT governance pattern: one level up (Advisory Board → IT Steering Committee → Leadership).
-  (5) <b>Risk override:</b> software deemed by OIT to pose unacceptable risk may be removed or blocked regardless of approval path.
-  (6) Prioritization stages are placeholders — the prioritization model will be designed separately.
+  (4) <b>Appeals</b> follow the existing IT governance pattern: one level up (Advisory Board → IT Steering Committee/DGC → Leadership) — confirmed in W28; exact appeal-grounds wording still open.
+  (5) <b>Risk override:</b> software deemed by OIT to pose unacceptable risk may be removed or blocked regardless of approval path; the specific statement text (W28) is still to be drafted.
+  (6) <b>Prioritization</b> is now a defined, shared model (W01) — Impact/Risk/Cost/Feasibility scored async by triage, ratified monthly by the Steering/DGC forum — applied identically at A5, B4, and C4.
   (7) <b>Approved AI Tools List:</b> maintained by AIGWG/CDAIO with per-tool data-use conditions; individual subscriptions to listed tools use the fast lane with attestation, unlisted tools route to triage.
-  (8) <b>Claude Enterprise seats</b> are allocated by the CDAIO office against registered builds (Track C entry) and reclaimed when idle.
+  (8) <b>Claude Enterprise seats</b> are allocated by the CDAIO office against registered builds (Track C entry, W20) and reclaimed after 30/45 days idle; personal-license rule and seat count still open.
+  (9) The full list of outstanding items and who's needed to resolve each — including every worksheet's "decisions you can't make alone" — is tracked in the companion <b>Outstanding Decisions</b> worksheet.
 </div>
 
 <script>
