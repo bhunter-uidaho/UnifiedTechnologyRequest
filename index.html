@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
     --leadership:#9ca3af; --triage:#0f766e; --data:#1d4ed8; --ai:#7c3aed;
     --iids:#15803d; --end:#ffffff; --tbd:#d97706;
     --bg:#f6f5f2; --card:#ffffff; --line:#94a3b8;
-  }a
+  }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1f2937; padding:24px 32px 60px;}
   h1{font-size:22px; letter-spacing:.3px;}
@@ -62,9 +63,9 @@
   .flagcard b{font-size:12.5px;}
   .flagnote{font-size:11px; color:#4338ca; margin-top:8px; font-style:italic;}
 
-  .tracks{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; max-width:1280px; margin:18px auto 0; align-items:start;}
+  .tracks{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:18px; max-width:1560px; margin:18px auto 0; align-items:start;}
   .track{background:#fff; border-radius:12px; padding:14px 12px 18px; box-shadow:0 1px 4px rgba(0,0,0,.08);}
-  .track-a{border-top:6px solid var(--board);} .track-b{border-top:6px solid var(--oit);} .track-c{border-top:6px solid var(--iids);}
+  .track-a{border-top:6px solid var(--board);} .track-b{border-top:6px solid var(--oit);} .track-c{border-top:6px solid var(--iids);} .track-d{border-top:6px solid var(--data);}
   .track h2{font-size:15px; text-align:center; margin-bottom:2px;}
   .track .tsub{font-size:11.5px; color:#6b7280; text-align:center; margin-bottom:12px;}
   .track .node{max-width:100%;}
@@ -81,7 +82,8 @@
   @media (max-width:980px){ .plgrid{grid-template-columns:1fr;} }
   .badge{display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:999px; color:#fff; margin-left:6px; vertical-align:middle;}
   .badge.data{background:var(--data);} .badge.ai{background:var(--ai);} .badge.tbd{background:var(--tbd);} .badge.done{background:var(--iids);}
-  @media (max-width:980px){ .tracks{grid-template-columns:1fr;} }
+  @media (max-width:1300px){ .tracks{grid-template-columns:1fr 1fr;} }
+  @media (max-width:720px){ .tracks{grid-template-columns:1fr;} }
   @media print{ body{padding:10px;} .node .detail{display:block;} .node::after{display:none;} }
 </style>
 </head>
@@ -89,8 +91,8 @@
 
 <h1>Unified Technology Request Process <span style="font-weight:400;color:#b91c1c;">— DRAFT for feedback</span></h1>
 <div class="subtitle">University of Idaho · Integrated IT / Data / AI governance intake · Click any box for details<br>
-<b>Updated:</b> August 2026 — revised to incorporate answers recorded across the Governance Decision Worksheets (W01–W28). Green "DONE" badges mark stages with a settled answer; open items are called out in each box and summarized in the parking lot below.<br>
-<b>Scope:</b> administrative &amp; academic software and tools. Research-only software is screened out at the top of the flow — see the first decision box.</div>
+<b>Updated:</b> August 2026 — revised to incorporate answers recorded across the Governance Decision Worksheets (W01–W29, incl. new Track D / W29 data &amp; report access). Green "DONE" badges mark stages with a settled answer; open items are called out in each box and summarized in the parking lot below.<br>
+<b>Scope:</b> administrative &amp; academic software and tools. Research-only software is screened out at the top of the flow — see the first decision box. <b>Data &amp; report access</b> requests are now covered too, via Track D (added Aug 3).</div>
 
 <div class="legend">
   <span class="chip"><span class="swatch" style="background:var(--requestor)"></span>Requestor</span>
@@ -121,7 +123,7 @@
 
   <div class="node r-requestor"><h4>Single Intake Form</h4>
     <div class="owner">Requestor · OIT support portal (revised IDEA form)</div>
-    <div class="detail">One form for every technology request: commercial software, subscriptions, renewals, in-house/vibe-coded applications, ideas, and Claude Enterprise seat requests. <b>Fields (W05):</b> requestor/unit, sponsor or supervisor, problem/need, "what are you requesting?" (buy / built app / idea / build-or-AI-seat registration — the A/B/C router), who will use it, data sensitivity, AI involvement (yes/no/not sure), funding source &amp; cost, plus optional urgency and strategic tie. Answers open conditional sections: buy → product/vendor/portfolio check; built app → hosting/stack/repo (feeds W16); idea → desired outcome; data at moderate+ or "not sure" → which systems/elements; AI yes/not-sure → what it does, which model, institutional data use, who's affected.<br>
+    <div class="detail">One form for every technology request: commercial software, subscriptions, renewals, in-house/vibe-coded applications, ideas, and Claude Enterprise seat requests. <b>Fields (W05):</b> requestor/unit, sponsor or supervisor, problem/need, "what are you requesting?" (buy / built app / idea / build-or-AI-seat registration / access to existing data or a report — the track router), who will use it, data sensitivity, AI involvement (yes/no/not sure), funding source &amp; cost, plus optional urgency and strategic tie. Answers open conditional sections: buy → product/vendor/portfolio check; built app → hosting/stack/repo (feeds W16); idea → desired outcome; data at moderate+ or "not sure" → which systems/elements; AI yes/not-sure → what it does, which model, institutional data use, who's affected; data/report access → which dataset or report, elements, purpose, one-time vs. ongoing, where it lives, and whether it will be combined or leave UI systems (routes to Track D).<br>
     <b>Fast lane:</b> buy + low-risk + individual + self-funded + no integration skips straight to attestation. Help text and inline definitions pull from the W26 glossary (in-app help and a glossary page, both). Links out to hardware purchasing and accessibility questions.<br>
     <b>Launch migration (W25):</b> every open (not completed/denied) request from IDEA forms, the Pillar 5 operational-excellence survey, and IIDS's ClickUp backlog is swept into this intake at cutover; each requestor gets one notice: "Your previously accepted request for new technology has been transitioned to the university's new request tracking system. It is now request #xx and current status can be found at &lt;&lt;URL&gt;&gt;."</div>
   </div>
@@ -162,9 +164,9 @@
         <div class="owner">Data Governance Manager + CDAO office (Ben) + OIT TPM + IIDS rep · async, monthly sync</div>
         <div class="detail"><b>Charter (W03):</b> members confirmed — Data Governance Manager, CDAO office (Ben), OIT TPM, IIDS rep (named alternates still open). Primary workflow is async: an automated notification/scoring/recording system lets each member score and log routing on their own time; a monthly synchronous meeting covers the full queue. Quorum: 3 of 4. Decisions logged directly in the guidance app. <b>SLA:</b> 5 business days, submission to routing decision. <b>Authority:</b> triage can decline outright; complaints or requests to reconsider go to the CIO and CDAO.<br>
         <b>Steps:</b> 1. Validate request info with requestor. 2. Existing-solution check against the Application Portfolio. 3. Assign flags — DATA / AI / BUY (exact trigger wording below). 4. Effort class &amp; pre-prioritization (W02, Dan): S ≤4 weeks / M 5–12 weeks / L &gt;12 weeks (one-FTE basis); Tier 1 (SBOE/State/presidential mandate) through Tier 4 proceed to workup, others queue and are revisited each sprint; declines get: "Upon review, your request does not meet ROI or institutional impact goals or is not complete enough to be effectively evaluated. Please consider these factors and resubmit your request." A designated triage member gives the S/M/L estimate from past-work analogy and reviewer experience. 5. Route to Track A, B, or C.<br>
-        <b>A vs B vs C — exact wording (W04):</b> "What are you requesting?" → a commercial product to buy/subscribe = A; a working app already built in-house (incl. vibe-coded) needing review/hosting = B; an idea or need requiring something to be built = C.<br>
+        <b>A vs B vs C vs D — exact wording (W04):</b> "What are you requesting?" → a commercial product to buy/subscribe = A; a working app already built in-house (incl. vibe-coded) needing review/hosting = B; an idea or need requiring something to be built = C; access to existing data or a report = D (routes to the data-stewards workflow, not A/B/C).<br>
         <b>Flag trigger wording (W04):</b> <i>DATA</i> — "Will this use, store, or connect to university data beyond low-risk/public, or change how existing data is classified or integrated?" <i>AI</i> — "Does this build, embed, or apply AI to institutional data or institutional decisions, including a vendor's AI features?" <i>BUY</i> — "Could a commercial product plausibly meet this need?"<br>
-        <b>Edge cases (W04):</b> built app that should be bought → BUY flag in B, hands back to A if buy wins; idea that's really a purchase → straight to A; renewal with new AI features → re-enters AI-flagged even if the base product is already in the portfolio; request spanning two tracks → primary deliverable sets the track, rest becomes a linked child request; existing solution found later → back through triage marked "existing solution."<br>
+        <b>Edge cases (W04):</b> built app that should be bought → BUY flag in B, hands back to A if buy wins; idea that's really a purchase → straight to A; renewal with new AI features → re-enters AI-flagged even if the base product is already in the portfolio; request spanning two tracks → primary deliverable sets the track, rest becomes a linked child request; existing solution found later → back through triage marked "existing solution"; a "data request" that actually needs a new report or dashboard built → that's a build, routed to Track C, not Track D.<br>
         <b>What the requestor sees after routing:</b> assigned track, flags, expected review lane, named next reviewer, and the 5-day SLA clock — one trackable request record.</div>
       </div>
       <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
@@ -347,6 +349,39 @@
 
     <div class="merge">⤷ <b>Joins Track B</b> at <b>Security review</b>:<br>security assessment → OIT acceptance gate (Gate 2) → hosting &amp; handoff → Application Portfolio → operations.</div>
   </div>
+
+  <!-- TRACK D -->
+  <div class="track track-d">
+    <h2>Track D — Data &amp; Report Access</h2>
+    <div class="tsub">Access to existing data or a report · routes to data governance, not A/B/C</div>
+
+    <div class="node r-data"><h4>Data / report access request <span class="badge data">DATA</span></h4>
+      <div class="owner">Requestor · single intake form (W29)</div>
+      <div class="detail">Fourth intake type: "access to existing data or a report." Captures the dataset or report, data elements, purpose, one-time vs. ongoing, where the data lives, and whether it will be combined with other data or leave university systems. <b>Distinct from Track C:</b> this is access to data that <i>already exists</i> — a request to build a new dashboard, report, or pipeline is a build and routes to Track C instead. Data governance stays intact: intake is only the front door; the steward decides.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node decision"><h4>Routine, role-based &amp; low-risk?</h4>
+      <div class="owner">Classification &amp; entitlement screen</div>
+      <div class="detail"><b>Yes → self-service.</b> Role-based entitlements (access by virtue of your role) and already-published low-risk/public reports are granted automatically and logged — never queued for a steward. This fast lane is essential: data access is the highest-volume request type and would swamp the process without it. <b>No → steward review</b> (below).</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span><span class="lbl">not routine → steward</span></div>
+
+    <div class="node r-data"><h4>Data Steward review</h4>
+      <div class="owner">Domain Data Steward · existing DG process</div>
+      <div class="detail">The steward for the data domain confirms classification, appropriate use, and safeguards, then grants / conditions / denies — exactly as chartered. Cross-domain, novel, or high-complexity access escalates to the Data Governance Council; unresolved matters to President's Core Team. <i>The review SLA and the domain-to-steward routing map are the open pieces (W10 / OD04), pending the Data Stewards roster and the Data Governance Manager hire.</i></div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+
+    <div class="node r-data"><h4>Grant, conditions &amp; provisioning</h4>
+      <div class="owner">Data Steward + OIT provisioning</div>
+      <div class="detail">Access provisioned with any conditions (scope, duration, no onward sharing) and recorded against the request in the same decision-record format as the DATA/AI flags. Ties into existing provisioning (e.g. Banner security classes) rather than duplicating it.</div>
+    </div>
+    <div class="arrow"><span class="stem"></span><span class="head">▼</span></div>
+    <div class="node endnode" style="max-width:200px;"><h4>Access + logged</h4></div>
+
+    <div class="merge" style="margin-top:10px;"><b>New — W29 (Aug 3).</b> Track D brings data-access requests into the single front door. Open pieces: an interim owner until stewards stand up, the self-service/fast-lane rule, and the steward SLA — see parking lot #13.</div>
+  </div>
 </div>
 
 <!-- ======================= PARKING LOT ======================= -->
@@ -366,6 +401,7 @@
     <div class="plitem"><span class="plnum">10</span><b>Guidance app ownership &amp; build path (W27).</b> MVP scope is set (intake + routing + triage queue + status view); product owner (Dan/Barrie, in discussion), builder/platform, and pilot registration are all still open.</div>
     <div class="plitem"><span class="plnum">11</span><b>Appeals &amp; risk-override documentation (W28).</b> Appeal path confirmed (Board → Steering/DGC → Leadership, with senior leadership represented); appeal-grounds wording is unfinished and the risk-override statement hasn't been drafted.</div>
     <div class="plitem"><span class="plnum">12</span><b>Research software boundary (W24).</b> Definition and routing sentence are drafted (see top of flow); still needs the RTAB chair to confirm receiving capacity and Ben to encode it in the W26 glossary and W04 routing tree.</div>
+    <div class="plitem"><span class="plnum">13</span><b>Data &amp; report access — Track D (W29, NEW).</b> Added Aug 3 to bring data-access requests into the single intake. Open: the intake question separating "access existing data" from "build a new data product," the self-service rule for routine role-based access, the steward-review SLA, and an interim owner until the Data Stewards roster and Data Governance Manager are in place (ties to OD04). Led by Ben / incoming Data Governance Manager.</div>
   </div>
 </div>
 
@@ -381,6 +417,7 @@
   (7) <b>Approved AI Tools List:</b> maintained by AIGWG/CDAIO with per-tool data-use conditions; individual subscriptions to listed tools use the fast lane with attestation, unlisted tools route to triage.
   (8) <b>Claude Enterprise seats</b> are allocated by the CDAIO office against registered builds (Track C entry, W20) and reclaimed after 30/45 days idle; personal-license rule and seat count still open.
   (9) The full list of outstanding items and who's needed to resolve each — including every worksheet's "decisions you can't make alone" — is tracked in the companion <b>Outstanding Decisions</b> worksheet.
+  (10) <b>Data &amp; report access (Track D, W29):</b> as of Aug 3 the intake also covers requests to view or use existing data or a report. These route to the data-stewards workflow, bypassing Tracks A/B/C — unifying the third governance domain into one front door while leaving the data governance process itself unchanged. Routine role-based access is self-service; steward review handles the rest.
 </div>
 
 <script>
